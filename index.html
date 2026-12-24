@@ -1,57 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fasthand&family=Raleway:ital,wght@1,300&family=Roboto+Condensed:ital@1&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/global/global.css">
-    <link rel="stylesheet" href="css/index/content.css">
-    <link rel="stylesheet" href="css/index/project.css">
-    <link rel="shortcut icon" href="img/jlcc.ico" type="image/x-icon">
-    <script src="../javascript/script.js" defer></script>
-    <title>Joelson Luiz</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joelson Cerqueira | Desenvolvedor Full Stack e Backend Java</title>
+  <meta name="description" content="Desenvolvedor full stack com foco em backend. Java, Spring Boot, microsserviços e Kafka. Também C#/.NET e React.">
+  <meta property="og:title" content="Joelson Cerqueira | Desenvolvedor Full Stack e Backend Java">
+  <meta property="og:description" content="Derrube o Kafka e veja o que acontece com o pagamento. Projetos e experiência em Java, .NET e React.">
+  <meta property="og:image" content="https://joelson-luiz.netlify.app/img/payflow.png">
+  <meta property="og:url" content="https://joelson-luiz.netlify.app/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="javascript/simulacao.js" defer></script>
 </head>
-
 <body>
-    <header id="header">
-        <img src="../img/joelson.jpg" alt="perfil">
-        <p>Joelson Cerqueira</p>
-        <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="experience.html">Experience</a></li>
-        </ul>
-    </header>
+  <header class="topo faixa">
+    <a class="nome" href="#inicio">Joelson Cerqueira</a>
+    <nav aria-label="Seções">
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
 
-    <main class="content">
-        <h2>olá, meu nome é joelson cerqueira</h2>
-        <h1>Eu sou Desenvolvedor Java.</h1>
-        <p>Sou um estudante apaixonado por tecnologia, desenvolvo sistemas, crio sites e estou sempre em busca de mais
-            conhecimento, estou procurando oportunidade de emprego e por este portifólio quero mostrar meus projetos e
-            minha evolução, tanto como estudante quanto como profissional dedicado e apaixonado que sou.</p>
-    </main>
-    <div class="title">
-        <h1 id="project">Projects</h1>
+  <main id="inicio">
+    <section class="abertura faixa">
+      <h1>Desenvolvedor full stack, com foco em backend Java</h1>
+      <p>Tenho 3 anos de experiência com APIs REST e microsserviços em Java, Spring Boot e C#/.NET, e também trabalho com React. No mercado financeiro, otimizei uma tela que levava cerca de 4 minutos para abrir e passou a abrir em 9 segundos.</p>
+      <p class="acoes">
+        <a class="botao" href="https://www.linkedin.com/in/joelson-l-c-cerqueira">Ver LinkedIn</a>
+        <a class="botao claro" href="https://github.com/Joelson0935">Ver GitHub</a>
+      </p>
+    </section>
+
+    <section class="sim faixa" aria-labelledby="sim-titulo">
+      <div class="sim-intro">
+        <h2 id="sim-titulo">E se o Kafka cair no meio de um pagamento?</h2>
+        <p>Teste você mesmo. Derrube o Kafka, faça um pagamento e ligue de novo. Esta é uma simulação, no navegador, da ideia central do meu projeto PayFlow.</p>
+      </div>
+      <div class="sim-botoes">
+        <button type="button" id="pagar" class="botao">Fazer pagamento</button>
+        <button type="button" id="repetir" class="botao claro" disabled>Repetir o último</button>
+        <button type="button" id="alternar" class="botao claro">Derrubar o Kafka</button>
+      </div>
+      <div class="fluxo" id="fluxo" data-kafka="ligado">
+        <div class="no pagamentos">
+          <h3>Pagamentos</h3>
+          <p class="numero"><span id="qtd">0</span> <small id="qtd-rotulo">pagamentos</small></p>
+          <h4>Eventos na outbox</h4>
+          <ul id="outbox"><li class="vazio">Nenhum evento ainda</li></ul>
+        </div>
+        <div class="fio" aria-hidden="true"></div>
+        <div class="no kafka">
+          <h3>Kafka</h3>
+          <p class="numero" id="estado">No ar</p>
+          <p id="espera">Nada na fila</p>
+        </div>
+        <div class="fio" aria-hidden="true"></div>
+        <div class="no cashback">
+          <h3>Cashback</h3>
+          <p class="numero" id="saldo">R$ 0,00</p>
+          <p>2% de cada pagamento, creditado uma vez só</p>
+        </div>
+      </div>
+      <p class="aviso" id="aviso" role="status">Comece fazendo um pagamento.</p>
+    </section>
+
+    <section id="experiencia" class="faixa secao">
+      <h2>Experiência</h2>
+      <article class="cargo">
+        <p class="quando">mai 2025 a set 2026</p>
+        <div>
+          <h3>LAQUS, desenvolvedor full stack</h3>
+          <p>Infraestrutura de mercado financeiro e custódia de ativos.</p>
+          <ul>
+            <li>Otimizei cinco telas críticas, reescrevendo filtros, consultas ao banco e respostas das APIs.</li>
+            <li>Refatorei o envio de relatórios regulatórios à CVM, com idempotência, retry e logging.</li>
+            <li>Investiguei problemas em produção com CloudWatch e Grafana, criei testes automatizados e fiz code review.</li>
+          </ul>
+          <p class="stack">C#, .NET, Entity Framework Core, PostgreSQL, React, TypeScript, AWS, Docker</p>
+        </div>
+      </article>
+      <article class="cargo">
+        <p class="quando">jan 2024 a mai 2025</p>
+        <div>
+          <h3>SysMap Solutions, desenvolvedor backend Java</h3>
+          <p>Projeto para a Uniasselvi, uma das maiores instituições de ensino do país.</p>
+          <ul>
+            <li>Desenvolvi APIs REST, BFFs e microsserviços com Java 11 e Spring Boot.</li>
+            <li>Participei de migração entre bancos de dados com Java 17.</li>
+            <li>Refatorei sistemas legados em Java 8, otimizei consultas SQL e escrevi testes com JUnit e Mockito.</li>
+          </ul>
+          <p class="stack">Java, Spring Boot, Hibernate/JPA, MySQL, PostgreSQL, JUnit, Mockito, Docker</p>
+        </div>
+      </article>
+      <article class="cargo">
+        <p class="quando">fev a ago 2022</p>
+        <div>
+          <h3>Wareline e WhileTrue, estágio e trainee</h3>
+          <p>Correção de bugs em sistema de saúde com Java e JSF, protótipo em Spring Boot e landing page com Angular.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projetos" class="faixa secao">
+      <h2>Projetos</h2>
+      <article class="destaque">
+        <img src="img/payflow.png" width="1920" height="1080" loading="lazy" alt="Diagrama do PayFlow: o serviço de pagamentos salva o pagamento e o evento na mesma transação, publica no Kafka, e o serviço de cashback gera o crédito.">
+        <div>
+          <h3>PayFlow</h3>
+          <p>Dois microsserviços de pagamentos e cashback que conversam por eventos. Se o Kafka cair, o evento espera no banco. Se a mensagem se repetir, o cashback não sai em dobro.</p>
+          <p>Tem retry, fila de falhas com reprocessamento, testes com PostgreSQL e Kafka reais e pipeline que publica a imagem Docker.</p>
+          <p class="stack">Java 21, Spring Boot, Kafka, PostgreSQL, Flyway, Testcontainers, GitHub Actions</p>
+          <p class="links"><a href="https://github.com/Joelson0935/PayFlowAPI">Código de pagamentos</a> <a href="https://github.com/Joelson0935/CashBackAPI">Código de cashback</a></p>
+        </div>
+      </article>
+      <div class="dupla">
+        <article>
+          <h3>PDV para lanchonete</h3>
+          <p>Sistema de ponto de venda em uso por um cliente. Desenvolvi a API, com login e autenticação JWT, integrada a um frontend em React. O código é privado, por ser um sistema comercial.</p>
+          <p class="stack">Java, Spring, PostgreSQL</p>
+        </article>
+        <article>
+          <h3>Cadastro de pets</h3>
+          <p>Projeto de estudo de 2023, com API em Spring Boot e páginas em HTML, CSS e JavaScript. Fica aqui para mostrar de onde eu vim.</p>
+          <p class="links"><a href="https://github.com/Joelson0935/Pets-Backend">Código do backend</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faixa secao">
+      <h2>Com o que trabalho</h2>
+      <dl class="tecnologias">
+        <div><dt>Backend</dt><dd>Java, Spring Boot, Spring Security, Hibernate/JPA, C#, .NET, Entity Framework Core</dd></div>
+        <div><dt>Frontend</dt><dd>React, Redux Toolkit, TypeScript, JavaScript</dd></div>
+        <div><dt>Dados e mensageria</dt><dd>PostgreSQL, MySQL, Kafka, Amazon SQS</dd></div>
+        <div><dt>Entrega</dt><dd>Docker, GitHub Actions, GitLab CI/CD, AWS S3, CloudWatch, Grafana</dd></div>
+        <div><dt>Testes</dt><dd>JUnit, Mockito, Testcontainers</dd></div>
+        <div><dt>IA no dia a dia</dt><dd>Claude Code, Windsurf e Kiro, sempre revisando o que é gerado</dd></div>
+      </dl>
+      <p class="formacao">Formado em Análise e Desenvolvimento de Sistemas pela Estácio, em 2024.</p>
+    </section>
+  </main>
+
+  <footer id="contato" class="contato">
+    <div class="faixa">
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a vagas remotas, híbridas ou com mudança de cidade.</p>
+      <p class="links">
+        <a href="mailto:joelsonluiz2010@gmail.com">joelsonluiz2010@gmail.com</a>
+        <a href="https://wa.me/5522998643385">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/joelson-l-c-cerqueira">LinkedIn</a>
+        <a href="https://github.com/Joelson0935">GitHub</a>
+      </p>
     </div>
-    <div class="projects">
-        <a id="img1" href="https://github.com/Joelson0935/angular-blog-DIO" target="_blank">Blog feito em Angular</a>
-        <a id="img2" href="https://github.com/Joelson0935/Cadastro-Clientes-Frontend" target="_blank">Tela de cadastro
-            de clientes feito com Angular</a>
-        <a id="img3" href="https://github.com/Joelson0935/Cadastro-Clientes-Backend" target="_blank">Back-End do projeto
-            de cadastro ao lado</a>
-        <a id="img4" href="https://github.com/Joelson0935/Sistema-Escolar" target="_blank">API de sistema escolar</a>
-        <a id="img5" href="https://buscador-de-enderecos.netlify.app/" target="_blank">Api de busca de endereços</a>
-    </div>
-    <footer class="footer">
-        <a href="https://www.linkedin.com/in/joelson-l-c-cerqueira-906a32195" target="_blank">Linkedin</a>
-        <a href="https://wa.me/5522998643385" target="_blank">Whatsapp</a>
-        <a href="https://github.com/Joelson0935" target="_blank">GitHub</a>
-    </footer>
+  </footer>
 </body>
-
 </html>
